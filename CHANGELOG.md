@@ -8,6 +8,7 @@ All notable changes to PoShLog, newest first. Older releases: see the GitHub rel
 - Add Windows PowerShell 5.1 Core support on .NET Framework 4.7.2+, alongside PowerShell 7.6+ on .NET 10 (ADR 0031, phase 1). Console, file and PowerShell sinks, formatters, enrichment, switches, PSObject destructuring and JSON configuration work on Desktop.
 - `Add-SinkLogger -Filter` and JSON `ByIncludingOnly`/`ByExcluding` filters work on Windows PowerShell 5.1 too, with the same built-in expression engine (ADR 0035).
 - Show each extension's `CompatiblePSEditions` in `Get-PoShLogExtension`.
+- `Install-PoShLogExtension` no longer installs an extension that does not support the current PowerShell edition; it reports an error for that name instead (ADR 0036).
 - PoShLog.Sinks.Http 2.0.0-preview4 adds native non-durable HTTP delivery on Windows PowerShell 5.1 and PowerShell 7.6+, plus a legacy events envelope formatter.
 
 ### Changes

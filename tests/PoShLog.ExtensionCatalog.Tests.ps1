@@ -48,17 +48,33 @@ Describe 'Install-PoShLogExtension' {
 	It 'installs a prerelease while PoShLog is a prerelease' {
 		$prerelease = (Import-PowerShellDataFile $(if ($env:POSHLOG_TEST_MANIFEST) { $env:POSHLOG_TEST_MANIFEST } else { "$PSScriptRoot\..\src\PoShLog.psd1" })).PrivateData.PSData.Prerelease
 
-		Install-PoShLogExtension PoShLog.Sinks.Seq -Confirm:$false
+		Install-PoShLogExtension PoShLog.Sinks.Http -Confirm:$false
 
 		$script:calls.Count | Should -Be 1
-		$script:calls[0].Name | Should -Be 'PoShLog.Sinks.Seq'
+		$script:calls[0].Name | Should -Be 'PoShLog.Sinks.Http'
 		$script:calls[0].ContainsKey('Prerelease') | Should -Be ([bool]$prerelease)
 	}
 
 	It 'installs nothing with -WhatIf' {
-		Install-PoShLogExtension PoShLog.Sinks.Seq -WhatIf
+		Install-PoShLogExtension PoShLog.Sinks.Http -WhatIf
 
 		$script:calls.Count | Should -Be 0
+	}
+
+	It 'refuses an extension that does not support this edition and installs the others' {
+		$unsupported = Get-PoShLogExtension | Where-Object CompatiblePSEditions -notcontains $PSVersionTable.PSEdition
+		if ($PSVersionTable.PSEdition -eq 'Desktop') {
+			$unsupported | Should -Not -BeNullOrEmpty
+			$name = @($unsupported)[0].Name
+
+			Install-PoShLogExtension $name, PoShLog.Sinks.Http -Confirm:$false -ErrorVariable failed -ErrorAction SilentlyContinue
+
+			$failed[0].FullyQualifiedErrorId | Should -BeLike 'ExtensionEditionNotSupported*'
+			$script:calls.Name | Should -Be 'PoShLog.Sinks.Http'
+		} else {
+			# Every first-party extension supports Core, so nothing may be refused here.
+			$unsupported | Should -BeNullOrEmpty
+		}
 	}
 
 	It 'refuses a module that is not a first-party extension' {

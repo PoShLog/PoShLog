@@ -27,6 +27,10 @@ Only names from [`Get-PoShLogExtension`](Get-PoShLogExtension.md) are accepted; 
 remaining names are still installed. An extension whose platforms do not include the current OS (for example
 PoShLog.Sinks.EventLog on Linux) is installed with a warning.
 
+An extension whose `CompatiblePSEditions` do not include the current PowerShell edition is not installed: it could not
+be imported. That is an error for that name only ([ADR 0036](../decisions/0036-install-refuses-unsupported-editions.md)).
+On Windows PowerShell 5.1 you also need PSResourceGet (`Install-Module Microsoft.PowerShell.PSResourceGet`).
+
 The command never asks for anything beyond what `-Confirm` and an untrusted repository ask, so it runs in CI and
 scheduled jobs. PSGallery is untrusted by default; pass `-TrustRepository` in a non-interactive session.
 

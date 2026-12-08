@@ -16,6 +16,12 @@ namespace PoShLog.Core.Cmdlets.Extensions
 	[OutputType(typeof(PSObject))]
 	public class InstallPoShLogExtensionCommand : PSCmdlet
 	{
+#if NETFRAMEWORK
+		private const string CurrentEdition = "Desktop";
+#else
+		private const string CurrentEdition = "Core";
+#endif
+
 		[Parameter(Mandatory = true, Position = 0, ValueFromPipeline = true, ValueFromPipelineByPropertyName = true, HelpMessage = "Extension names, for example PoShLog.Sinks.Seq.")]
 		[ArgumentCompleter(typeof(ExtensionNameCompleter))]
 		public string[] Name { get; set; }
@@ -49,6 +55,13 @@ namespace PoShLog.Core.Cmdlets.Extensions
 				if (entry == null)
 				{
 					WriteError(ExtensionCommandHelper.UnknownExtension(name));
+					continue;
+				}
+				if (entry.CompatiblePSEditions?.Length > 0 && !entry.CompatiblePSEditions.Contains(CurrentEdition, StringComparer.OrdinalIgnoreCase))
+				{
+					WriteError(new ErrorRecord(
+						new PlatformNotSupportedException($"{entry.Name} does not support the {CurrentEdition} edition of PowerShell (supported: {string.Join(", ", entry.CompatiblePSEditions)}). It was not installed."),
+						"ExtensionEditionNotSupported", ErrorCategory.NotImplemented, entry.Name));
 					continue;
 				}
 				Install(entry);
