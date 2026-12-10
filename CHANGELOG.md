@@ -9,12 +9,13 @@ All notable changes to PoShLog, newest first. Older releases: see the GitHub rel
 - `Add-SinkLogger -Filter` and JSON `ByIncludingOnly`/`ByExcluding` filters work on Windows PowerShell 5.1 too, with the same built-in expression engine (ADR 0035).
 - Show each extension's `CompatiblePSEditions` in `Get-PoShLogExtension`.
 - `Install-PoShLogExtension` no longer installs an extension that does not support the current PowerShell edition; it reports an error for that name instead (ADR 0036).
+- PoShLog.Enrichers works on Windows PowerShell 5.1 as well as PowerShell 7.6+.
 - PoShLog.Sinks.Http 2.0.0-preview4 adds native non-durable HTTP delivery on Windows PowerShell 5.1 and PowerShell 7.6+, plus a legacy events envelope formatter.
 
 ### Changes
 - `Add-SinkLogger -Filter` and JSON `ByIncludingOnly`/`ByExcluding` filters use an expression engine built into PoShLog. The module no longer ships a separate Serilog.Expressions.dll, so filters cannot conflict with other modules that load their own copy (ADR 0032).
 - **Breaking:** Core uses an edition-selecting script loader with separate `lib/net472` and `lib/net10.0` builds. Desktop imports reject loaded PoShLog 2.x or older Serilog before loading v3 assemblies. The Desktop resolver unifies only Core-owned dependencies to the same or a newer shipped version (ADR 0031).
-- Other refreshed extensions and MSSqlServer still require PowerShell 7.6+. Other Desktop extension ports are separate work.
+- Other refreshed extensions and MSSqlServer still require PowerShell 7.6+.
 - **Breaking:** Http uses PoShLog-owned client and batch formatter contracts and accepts a dictionary for Configuration. Omitted QueueLimit now defaults to 100,000 events; explicit null stays unbounded. Custom implementations need migration and recompilation. Http no longer follows redirects, so an endpoint that redirects now fails visibly instead of possibly losing the batch; JSON configuration uses the native argument names.
 - **Breaking:** Core hosts and refreshed extensions require PowerShell 7.6+ on .NET 10 (ADR 0033). PowerShell 7.4 and 7.5 users stay on v2. Windows PowerShell users who need v2 can pin it with `Install-Module PoShLog -RequiredVersion 2.3.0`.
 - The module now includes the Apache-2.0 licence and a notice for the incorporated Serilog.Expressions.

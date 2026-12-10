@@ -15,7 +15,7 @@ RootModule = 'PoShLog.Enrichers.psm1'
 ModuleVersion = '2.0.0'
 
 # Supported PSEditions
-CompatiblePSEditions = 'Core'
+CompatiblePSEditions = 'Desktop', 'Core'
 
 # ID used to uniquely identify this module
 GUID = '7ee80f58-1670-43e1-b554-cad4685c5572'
@@ -36,7 +36,7 @@ Enrichers that add the environment, the process ID and name, and exception detai
 For documentation check PoShLog docs - https://github.com/PoShLog/PoShLog/tree/v3.0.0-preview2/docs'
 
 # Minimum version of the PowerShell engine required by this module
-PowerShellVersion = '7.6'
+PowerShellVersion = '5.1'
 
 # Name of the PowerShell host required by this module
 # PowerShellHostName = ''
@@ -98,7 +98,7 @@ PrivateData = @{
     PSData = @{
 
         # Tags applied to this module. These help with module discovery in online galleries.
-        Tags = 'enrichment','enrichers','Log','Logging','Serilog','File','filelog','logfile','error-log','console','event','serilog-sink','serilog-for-powershell','wrapper','sinks','PSEdition_Core','Windows','Linux','MacOS'
+        Tags = 'enrichment','enrichers','Log','Logging','Serilog','File','filelog','logfile','error-log','console','event','serilog-sink','serilog-for-powershell','wrapper','sinks','PSEdition_Core','PSEdition_Desktop','Windows','Linux','MacOS'
 
         # A URL to the license for this module.
         LicenseUri = 'https://github.com/PoShLog/PoShLog.Enrichers/blob/master/LICENSE'

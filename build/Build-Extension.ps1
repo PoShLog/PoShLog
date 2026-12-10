@@ -8,19 +8,21 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 $directory = Join-Path $root "extensions/$Module"
-if ($Module -eq 'PoShLog.Sinks.Http') {
-    # Only our binary ships. Serilog and its Framework dependencies belong to Core.
+$dualTarget = Import-PowerShellDataFile "$PSScriptRoot/DualTargetExtensions.psd1"
+if ($dualTarget.ContainsKey($Module)) {
     foreach ($target in 'net472', 'net10.0') {
-        $nativeStage = Join-Path $directory "obj/native-publish/$target"
-        dotnet publish "$directory/Dependencies.csproj" -f $target -c $Configuration -o $nativeStage --configfile "$PSScriptRoot/nuget.config"
+        $targetStage = Join-Path $directory "obj/target-publish/$target"
+        dotnet publish "$directory/Dependencies.csproj" -f $target -c $Configuration -o $targetStage --configfile "$PSScriptRoot/nuget.config"
         if ($LASTEXITCODE) { throw "Publishing $Module $target failed ($LASTEXITCODE)." }
-        $nativeLib = Join-Path $directory "lib/$target"
-        New-Item -ItemType Directory -Force $nativeLib | Out-Null
-        $binary = Join-Path $nativeStage 'PoShLog.Sinks.Http.dll'
-        $shippingBinary = Join-Path $nativeLib 'PoShLog.Sinks.Http.dll'
-        # Windows locks assemblies loaded by an earlier test in this process. Leave identical builds intact.
-        if (!(Test-Path $shippingBinary) -or (Get-FileHash $binary).Hash -ne (Get-FileHash $shippingBinary).Hash) {
-            Copy-Item $binary -Destination $shippingBinary -Force
+        $targetLib = Join-Path $directory "lib/$target"
+        New-Item -ItemType Directory -Force $targetLib | Out-Null
+        foreach ($file in $dualTarget[$Module]) {
+            $binary = Join-Path $targetStage $file
+            $shippingBinary = Join-Path $targetLib $file
+            # Windows locks assemblies loaded by an earlier test in this process. Leave identical builds intact.
+            if (!(Test-Path $shippingBinary) -or (Get-FileHash $binary).Hash -ne (Get-FileHash $shippingBinary).Hash) {
+                Copy-Item $binary -Destination $shippingBinary -Force
+            }
         }
     }
     Write-Output "Built $Module -> lib/net472 and lib/net10.0"

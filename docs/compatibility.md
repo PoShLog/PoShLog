@@ -21,8 +21,8 @@ pages link here instead of repeating it. Background: [v2 or v3?](v2-or-v3.md),
 
 Desktop support in repository builds is Core phase 1 and is unreleased. It includes console, file and PowerShell
 sinks, formatters, enrichment, switches, PSObject destructuring, disposal/flush, expression filters and JSON configuration.
-The native Http
-2.0.0-preview4 repository build also supports Desktop; other refreshed extensions and MSSqlServer remain
+The Enrichers and
+native Http 2.0.0-preview4 repository builds also support Desktop; other refreshed extensions and MSSqlServer remain
 Core edition, PowerShell 7.6+. `Get-PoShLogExtension` exposes each
 manifest's `CompatiblePSEditions`. Published 1.x extension compatibility is checked separately in Desktop CI.
 
@@ -46,7 +46,7 @@ information records from binary cmdlets. For a transcript of those events, expli
 
 - On modern hosts, the published 1.0.x extensions keep working on PoShLog 3. CI checks them against every Core build (the
   `Published` compatibility mode, [ADR 0003](decisions/0003-keep-the-v2-extension-contract.md)).
-- Versions 2.0.0 and the new sinks need PoShLog 3 and PowerShell 7.6, except the native Http preview4 build also supports Windows PowerShell 5.1 (their preview2 and preview3 builds ran on 7.4+). On PoShLog 2, stay on 1.0.x. While PoShLog 3 is
+- Versions 2.0.0 and the new sinks need PoShLog 3 and PowerShell 7.6, except that the unpublished Enrichers and native Http preview4 builds also support Windows PowerShell 5.1 (their preview2 and preview3 builds ran on 7.4+). On PoShLog 2, stay on 1.0.x. While PoShLog 3 is
   a prerelease they are prereleases too ([ADR 0019](decisions/0019-extensions-ship-as-prereleases-during-the-core-3-preview.md)),
   so `Install-Module <extension>` keeps installing the 1.0.x line.
 - "Requires PoShLog 3" is declared as `2.99.0` by GUID while PoShLog 3 is a prerelease, so that package managers can

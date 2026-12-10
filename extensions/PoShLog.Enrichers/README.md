@@ -4,7 +4,7 @@
 
 PoShLog.Enrichers is extension module for [PoShLog](https://github.com/PoShLog/PoShLog) logging module. Contains lot of helpful enricher methods, useful when enriching log messages with more properties.
 
-Version 2.0.0 requires PoShLog 2.99.0 by GUID; PoShLog 2.x users stay on 1.0.x.
+Version 2.0.0 requires PoShLog 2.99.0 by GUID; PoShLog 2.x users stay on 1.0.x. Repository builds run on PowerShell 7.6+ and Windows PowerShell 5.1; the Windows PowerShell build is not published yet.
 
 ## Getting started
 

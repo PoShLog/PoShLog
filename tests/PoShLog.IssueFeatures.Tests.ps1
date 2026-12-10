@@ -61,10 +61,12 @@ Get-Content './selected.log'
         $output | Should -Not -Contain 'excluded false'
     }
 
-    It 'loads JSON and configures a loaded extension enricher (#39)' -Skip:($PSEdition -eq 'Desktop') -Tag 'DesktopUnsupported.Extensions' {
+    It 'loads JSON and configures a loaded extension enricher (#39)' {
         # extensions/*/lib is build output (gitignored); CI checkouts do not have it.
-        if (!(Test-Path "$root/extensions/PoShLog.Enrichers/lib")) {
-            & "$root/build/Build-Extension.ps1" -Module PoShLog.Enrichers | Out-Null
+        $target = if ($PSEdition -eq 'Desktop') { 'net472' } else { 'net10.0' }
+        if (!(Test-Path "$root/extensions/PoShLog.Enrichers/lib/$target")) {
+            & (Get-Command pwsh -ErrorAction Stop).Source -NoProfile -File "$root/build/Build-Extension.ps1" -Module PoShLog.Enrichers | Out-Null
+            $LASTEXITCODE | Should -Be 0
         }
         $extension = (Join-Path $root 'extensions/PoShLog.Enrichers/PoShLog.Enrichers.psd1').Replace("'", "''")
         $location = $TestDrive.Replace("'", "''")

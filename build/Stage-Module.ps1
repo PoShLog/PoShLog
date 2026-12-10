@@ -34,11 +34,12 @@ if ($Module -eq 'PoShLog') {
     Copy-Item "$source/PoShLog.psm1" $destination
     Copy-Item "$root/README.md", "$root/LICENSE", "$root/CHANGELOG.md" $destination
 } else {
-    if ($Module -eq 'PoShLog.Sinks.Http') {
-        # Copy the shipping allowlist, even when an earlier build left upstream DLLs in lib/.
+    $dualTarget = Import-PowerShellDataFile "$PSScriptRoot/DualTargetExtensions.psd1"
+    if ($dualTarget.ContainsKey($Module)) {
+        # Copy the shipping allowlist, even when an earlier build left other DLLs in lib/.
         foreach ($target in 'net472', 'net10.0') {
             $folder = New-Item "$destination/lib/$target" -ItemType Directory -Force
-            Copy-Item "$source/lib/$target/PoShLog.Sinks.Http.dll" $folder.FullName
+            foreach ($file in $dualTarget[$Module]) { Copy-Item "$source/lib/$target/$file" $folder.FullName }
         }
     } else {
         Copy-Item "$source/lib" $destination -Recurse
