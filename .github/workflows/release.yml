@@ -5,6 +5,7 @@ name: Release
 #   PoShLog.Sinks.Seq/v2.0.0-preview2 -> that extension
 # The version must match ModuleVersion (+ Prerelease) in the module's manifest, and the module's CHANGELOG must have a
 # section for it. Publish PoShLog first: extensions are published with the dependency check against the Gallery.
+# Nothing is published unless the compatibility and Windows PowerShell 5.1 workflows pass on the same commit.
 # workflow_dispatch does the same once this file is on the default branch.
 on:
   push:
@@ -45,9 +46,12 @@ jobs:
   compatibility:
     uses: ./.github/workflows/compat.yml
 
+  desktop:
+    uses: ./.github/workflows/desktop.yml
+
   release:
     name: Test and publish selected module
-    needs: compatibility
+    needs: [compatibility, desktop]
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
