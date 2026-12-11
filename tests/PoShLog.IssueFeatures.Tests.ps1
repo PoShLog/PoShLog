@@ -99,36 +99,44 @@ Close-Logger
         ($output -join "`n") | Should -Match ([regex]::Escape("`e[36m3`e[0m"))
     }
 
-    It 'configures loaded Seq and Http sinks from JSON and delivers to loopback (#39)' -Skip:($PSEdition -eq 'Desktop') -Tag 'DesktopUnsupported.Extensions' {
-        Import-Module "$root/src/PoShLog.psd1" -Force
+    It 'configures loaded Seq and Http sinks from JSON and delivers to loopback (#39)' {
+        $target = if ($PSEdition -eq 'Desktop') { 'net472' } else { 'net10.0' }
         foreach ($extensionName in 'PoShLog.Sinks.Seq', 'PoShLog.Sinks.Http') {
-            if (!(Test-Path "$root/extensions/$extensionName/lib")) {
-                & "$root/build/Build-Extension.ps1" -Module $extensionName | Out-Null
+            if (!(Test-Path "$root/extensions/$extensionName/lib/$target")) {
+                & (Get-Command pwsh -ErrorAction Stop).Source -NoProfile -File "$root/build/Build-Extension.ps1" -Module $extensionName | Out-Null
+                $LASTEXITCODE | Should -Be 0
             }
-            Import-Module "$root/extensions/$extensionName/$extensionName.psd1"
         }
-        if (!('CompatHttpListener' -as [type])) { Add-Type -Path "$root/tests/compat/CompatHttpListener.cs" }
-        $seq = [CompatHttpListener]::new()
-        $http = [CompatHttpListener]::new()
-        try {
-            $configuration = @{ Serilog = @{ WriteTo = @(
-                @{ Name = 'Seq'; Args = @{ serverUrl = $seq.Url; period = '00:00:00.100' } },
-                @{ Name = 'Http'; Args = @{ requestUri = $http.Url; queueLimitBytes = $null; period = '00:00:00.100' } }
-            ) } }
-            $configuration | ConvertTo-Json -Depth 8 | Set-Content "$TestDrive/network.json"
-            New-Logger -ConfigurationPath "$TestDrive/network.json" | Start-Logger
-            Write-InfoLog 'JSON network delivery'
-            Close-Logger
-            $deadline = [datetime]::UtcNow.AddSeconds(10)
-            while (($seq.Bodies.IsEmpty -or $http.Bodies.IsEmpty) -and [datetime]::UtcNow -lt $deadline) { Start-Sleep -Milliseconds 50 }
-            ($seq.Bodies.ToArray() -join '') | Should -Match 'JSON network delivery'
-            ($http.Bodies.ToArray() -join '') | Should -Match 'JSON network delivery'
-        } finally {
-            Close-Logger
-            $seq.Dispose()
-            $http.Dispose()
-            Remove-Module PoShLog.Sinks.Seq, PoShLog.Sinks.Http -ErrorAction SilentlyContinue
-        }
+        & dotnet build "$root/tests/http/Fixtures.csproj" -c Release --configfile "$root/build/nuget.config" | Out-Null
+        $LASTEXITCODE | Should -Be 0
+        $paths = "`$root = '$($root.Replace("'", "''"))'; `$target = '$target'; `$drive = '$($TestDrive.Replace("'", "''"))'"
+        $output = Invoke-IssueChild ($paths + @'
+
+foreach ($name in 'PoShLog.Sinks.Seq', 'PoShLog.Sinks.Http') { Import-Module "$root/extensions/$name/$name.psd1" }
+$null = [Reflection.Assembly]::LoadFrom("$root/tests/http/bin/Release/$target/PoShLog.Http.TestFixtures.dll")
+$seq = [PoShLog.Http.Tests.LoopbackEndpoint]::new()
+$http = [PoShLog.Http.Tests.LoopbackEndpoint]::new()
+try {
+    $configuration = @{ Serilog = @{ WriteTo = @(
+        @{ Name = 'Seq'; Args = @{ serverUrl = $seq.Url; period = '00:00:00.100' } },
+        @{ Name = 'Http'; Args = @{ requestUri = $http.Url; queueLimitBytes = $null; period = '00:00:00.100' } }
+    ) } }
+    $configuration | ConvertTo-Json -Depth 8 | Set-Content "$drive/network.json"
+    New-Logger -ConfigurationPath "$drive/network.json" | Start-Logger
+    Write-InfoLog 'JSON network delivery'
+    Close-Logger
+    $deadline = [datetime]::UtcNow.AddSeconds(15)
+    while (($seq.Requests.IsEmpty -or $http.Requests.IsEmpty) -and [datetime]::UtcNow -lt $deadline) { Start-Sleep -Milliseconds 50 }
+    if (($seq.Requests.ToArray().Body -join '') -notmatch 'JSON network delivery') { throw 'Seq did not deliver.' }
+    if (($http.Requests.ToArray().Body -join '') -notmatch 'JSON network delivery') { throw 'Http did not deliver.' }
+    'JSON network delivery works'
+} finally {
+    Close-Logger
+    $seq.Dispose()
+    $http.Dispose()
+}
+'@)
+        $output | Should -Contain 'JSON network delivery works'
     }
     It 'preserves legacy sink helper type lookup after compiling expressions (#37)' {
         $output = Invoke-IssueChild @'

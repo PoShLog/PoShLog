@@ -3,10 +3,10 @@
 ## Unreleased
 
 ### Features
-- No new features.
+- Windows PowerShell 5.1 support on .NET Framework 4.7.2+.
 
 ### Changes
-- Requires PowerShell 7.6 or newer and is built for .NET 10 (ADR 0033). This is a breaking change on PowerShell 7.4 and 7.5: stay on the previous version there, or on PoShLog 2.x with the 1.0.x extensions.
+- On PowerShell 7 it requires 7.6 or newer and is built for .NET 10 (ADR 0033). This is a breaking change on PowerShell 7.4 and 7.5: stay on the previous version there, or on PoShLog 2.x with the 1.0.x extensions.
 
 ### Bug fixes
 - None.
