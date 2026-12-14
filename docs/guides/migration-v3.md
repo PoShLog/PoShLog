@@ -10,7 +10,7 @@ and .NET 10 for PowerShell 7.6+. Desktop support is unreleased and includes Core
 | Area | v2.x | v3.0 |
 |---|---|---|
 | Module type | Script module (.psm1) | Script loader with per-edition binary cmdlets |
-| PowerShell | 5.1+ (Desktop & Core) | 7.6+ Core. Unreleased Windows PowerShell 5.1 support for PoShLog Core, Enrichers, Seq, EventLog and Http (.NET Framework 4.7.2+) |
+| PowerShell | 5.1+ (Desktop & Core) | 7.6+ Core. Unreleased Windows PowerShell 5.1 support for PoShLog Core, Enrichers, Seq, EventLog, Splunk HEC and Http (.NET Framework 4.7.2+) |
 | Serilog | 2.10.0 | **4.4.0** |
 | Serilog.Sinks.Console | 3.1.1 | **6.1.1** |
 | Serilog.Sinks.File | 4.1.0 | **7.0.0** |
@@ -30,7 +30,7 @@ and .NET 10 for PowerShell 7.6+. Desktop support is unreleased and includes Core
 
 PowerShell 7 hosts require 7.6+. Windows PowerShell 5.1 repository builds support Core logging, console/file/PowerShell
 sinks, formatters, enrichment, level switches, PSObject destructuring, expression filters and JSON.
-The Enrichers, Seq, EventLog and native Http preview4 extensions also support Desktop; other refreshed extensions and MSSqlServer
+The Enrichers, Seq, EventLog, Splunk HEC and native Http preview4 extensions also support Desktop; other refreshed extensions and MSSqlServer
 remain PowerShell 7.6+. Http custom clients and batch formatters must migrate to native contracts and dictionary
 configuration, stop relying on followed redirects, and use the native JSON argument names; see the
 [Http migration notes](../../extensions/PoShLog.Sinks.Http/README.md#migration).

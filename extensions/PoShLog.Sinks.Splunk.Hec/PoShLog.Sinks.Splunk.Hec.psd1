@@ -7,7 +7,7 @@ RootModule = 'PoShLog.Sinks.Splunk.Hec.psm1'
 ModuleVersion = '0.1.0'
 
 # Supported PSEditions
-CompatiblePSEditions = 'Core'
+CompatiblePSEditions = 'Desktop', 'Core'
 
 # ID used to uniquely identify this module
 GUID = '4a37633a-9fbd-4012-8fe3-95a2ef4306d6'
@@ -28,7 +28,7 @@ Sends log events to a Splunk HTTP Event Collector (HEC), as JSON events or raw t
 For documentation check PoShLog docs - https://github.com/PoShLog/PoShLog/tree/v3.0.0-preview2/docs'
 
 # Minimum version of the PowerShell engine required by this module
-PowerShellVersion = '7.6'
+PowerShellVersion = '5.1'
 
 # Modules that must be imported into the global environment prior to importing this module (ADR 0004)
 RequiredModules = @(@{ModuleName = 'PoShLog'; GUID = '6eabf344-4f00-4cc0-95d4-d3bef503e165'; ModuleVersion = '2.99.0'; })
@@ -51,7 +51,7 @@ PrivateData = @{
     PSData = @{
 
         # Tags applied to this module. These help with module discovery in online galleries.
-        Tags = 'splunk','hec','http-event-collector','Log','Logging','Serilog','serilog-sink','serilog-for-powershell','wrapper','sinks','PSEdition_Core','Windows','Linux','MacOS'
+        Tags = 'splunk','hec','http-event-collector','Log','Logging','Serilog','serilog-sink','serilog-for-powershell','wrapper','sinks','PSEdition_Core','PSEdition_Desktop','Windows','Linux','MacOS'
 
         # A URL to the license for this module.
         LicenseUri = 'https://github.com/PoShLog/PoShLog/blob/v3.0.0-preview2/extensions/PoShLog.Sinks.Splunk.Hec/LICENSE'

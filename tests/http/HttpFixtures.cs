@@ -17,6 +17,8 @@ namespace PoShLog.Http.Tests
     {
         public string Body { get; set; }
         public string ApiKey { get; set; }
+        public string Authorization { get; set; }
+        public string Path { get; set; }
         public string ContentType { get; set; }
         public string Method { get; set; }
     }
@@ -64,6 +66,8 @@ namespace PoShLog.Http.Tests
                                 // Decode raw bytes without StreamReader silently stripping a UTF-8 BOM.
                                 Body = Encoding.UTF8.GetString(body.ToArray()),
                                 ApiKey = context.Request.Headers["X-Api-Key"],
+                                Authorization = context.Request.Headers["Authorization"],
+                                Path = context.Request.Url.AbsolutePath,
                                 ContentType = context.Request.ContentType,
                                 Method = context.Request.HttpMethod
                             });

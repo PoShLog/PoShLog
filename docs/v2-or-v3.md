@@ -18,7 +18,7 @@ PoShLog has two maintained lines ([ADR 0010](decisions/0010-v2-maintenance-line.
   and 9 on 2026-11-10, and v3 releases after 3.0.0-preview3 need 7.6 ([ADR 0033](decisions/0033-net10-powershell-7-6.md)).
 - **Windows PowerShell 5.1** supports Core phase 1 in repository builds. This support is unreleased. It includes
   core sinks, formatters, enrichment, switches, PSObject destructuring, expression filters and JSON.
-  The Enrichers, Seq, EventLog and Http extensions work there too; MSSqlServer and the other refreshed extensions require PowerShell 7.6+. See [compatibility](compatibility.md).
+  The Enrichers, Seq, EventLog, Splunk HEC and Http extensions work there too; MSSqlServer and the other refreshed extensions require PowerShell 7.6+. See [compatibility](compatibility.md).
   Gallery users can keep v2 pinned until a Desktop-capable package ships.
 
   ```powershell

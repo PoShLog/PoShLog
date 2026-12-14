@@ -9,7 +9,7 @@ All notable changes to PoShLog, newest first. Older releases: see the GitHub rel
 - `Add-SinkLogger -Filter` and JSON `ByIncludingOnly`/`ByExcluding` filters work on Windows PowerShell 5.1 too, with the same built-in expression engine (ADR 0035).
 - Show each extension's `CompatiblePSEditions` in `Get-PoShLogExtension`.
 - `Install-PoShLogExtension` no longer installs an extension that does not support the current PowerShell edition; it reports an error for that name instead (ADR 0036).
-- PoShLog.Enrichers, PoShLog.Sinks.Seq and PoShLog.Sinks.EventLog work on Windows PowerShell 5.1 as well as PowerShell 7.6+.
+- PoShLog.Enrichers, PoShLog.Sinks.Seq, PoShLog.Sinks.EventLog and PoShLog.Sinks.Splunk.Hec work on Windows PowerShell 5.1 as well as PowerShell 7.6+.
 - PoShLog.Sinks.Http 2.0.0-preview4 adds native non-durable HTTP delivery on Windows PowerShell 5.1 and PowerShell 7.6+, plus a legacy events envelope formatter.
 
 ### Changes

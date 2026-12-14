@@ -59,11 +59,11 @@ namespace PoShLog.Sinks.Splunk.Hec
 				throw new ArgumentException($"'{Url}' is not an absolute http or https URL of a Splunk HTTP Event Collector.");
 			}
 			var query = Endpoint == HecEndpoint.Raw ? RawQuery() : "";
-			if (uri.AbsolutePath.Contains(CollectorPath, StringComparison.OrdinalIgnoreCase))
+			if (uri.AbsolutePath.IndexOf(CollectorPath, StringComparison.OrdinalIgnoreCase) >= 0)
 			{
 				return (Append(Url, query), EventPath);
 			}
-			var path = string.IsNullOrWhiteSpace(UriPath) ? (Endpoint == HecEndpoint.Raw ? RawPath : EventPath) : UriPath.Trim('/');
+			var path = string.IsNullOrWhiteSpace(UriPath) ? (Endpoint == HecEndpoint.Raw ? RawPath : EventPath) : UriPath!.Trim('/');
 			return (Url, Append(path, query));
 		}
 
@@ -71,7 +71,7 @@ namespace PoShLog.Sinks.Splunk.Hec
 		public string ResolveRequestUrl()
 		{
 			var (host, path) = ResolveTarget();
-			return new Uri(host.TrimEnd('/')).AbsolutePath.Contains(CollectorPath, StringComparison.OrdinalIgnoreCase)
+			return new Uri(host.TrimEnd('/')).AbsolutePath.IndexOf(CollectorPath, StringComparison.OrdinalIgnoreCase) >= 0
 				? host
 				: $"{host.TrimEnd('/')}/{path.TrimStart('/').TrimEnd('/')}";
 		}
@@ -130,7 +130,7 @@ namespace PoShLog.Sinks.Splunk.Hec
 		}
 
 		private static string Append(string target, string query) =>
-			query.Length == 0 ? target : target + (target.Contains('?') ? "&" : "?") + query;
+			query.Length == 0 ? target : target + (target.IndexOf('?') >= 0 ? "&" : "?") + query;
 
 		private static object? Unwrap(object? value) => value is PSObject psObject ? psObject.BaseObject : value;
 

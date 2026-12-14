@@ -5,9 +5,11 @@ $loaded = @{}
 foreach ($assembly in [AppDomain]::CurrentDomain.GetAssemblies()) {
     $loaded[$assembly.GetName().Name] = $assembly.GetName().Version
 }
-$cmdlets = Join-Path $PSScriptRoot 'lib/PoShLog.Sinks.Splunk.Hec.dll'
+$target = if ($PSEdition -eq 'Desktop') { 'net472' } else { 'net10.0' }
+$lib = Join-Path $PSScriptRoot "lib/$target"
+$cmdlets = Join-Path $lib 'PoShLog.Sinks.Splunk.Hec.dll'
 # A foreach statement, not ForEach-Object: a throw inside a pipeline in a module script does not stop the import.
-foreach ($file in Get-ChildItem "$PSScriptRoot/lib" -Filter '*.dll' -File | Where-Object FullName -ne $cmdlets) {
+foreach ($file in Get-ChildItem $lib -Filter '*.dll' -File | Where-Object FullName -ne $cmdlets) {
     $name = [Reflection.AssemblyName]::GetAssemblyName($file.FullName)
     $present = $loaded[$name.Name]
     if (!$present) {

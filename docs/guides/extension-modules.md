@@ -13,6 +13,6 @@ PoShLog is extensible, just like Serilog. To add more cmdlets, install one of th
 * [**PoShLog.Sinks.MSSqlServer**](../sinks/Add-SinkMSSqlServer.md) - Writes batched events to SQL Server or Azure SQL with isolated SqlClient dependencies.
 
 > Core repository builds target net472 for Windows PowerShell 5.1 and net10.0 for PowerShell 7.6+.
-> Enrichers, Seq, EventLog and Http target both; the other refreshed extensions still target net10.0 and declare Core edition. A Desktop
+> Enrichers, Seq, EventLog, Splunk HEC and Http target both; the other refreshed extensions still target net10.0 and declare Core edition. A Desktop
 > extension needs its own runtime tests before adding Desktop to its manifest. The shared Serilog pipeline contract and version-bounded Desktop resolver
 > support v2-era references. Published compatibility is tested in CI. See [compatibility](../compatibility.md).

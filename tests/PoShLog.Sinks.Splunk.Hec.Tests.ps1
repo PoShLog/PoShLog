@@ -4,7 +4,7 @@
 BeforeAll {
 	$root = (Resolve-Path "$PSScriptRoot\..").Path
 	$module = Join-Path $root 'extensions/PoShLog.Sinks.Splunk.Hec'
-	if (!(Test-Path (Join-Path $module 'lib/PoShLog.Sinks.Splunk.Hec.dll'))) {
+	if (!(Test-Path (Join-Path $module 'lib/net10.0/PoShLog.Sinks.Splunk.Hec.dll'))) {
 		& (Join-Path $root 'build/Build-Extension.ps1') -Module PoShLog.Sinks.Splunk.Hec | Out-Null
 	}
 	Import-Module (Join-Path $root 'src/PoShLog.psd1') -Force

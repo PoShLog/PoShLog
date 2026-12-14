@@ -9,6 +9,7 @@
         'net472'  = @('Serilog.Sinks.EventLog.dll')
         'net10.0' = @('Serilog.Sinks.EventLog.dll', 'System.Diagnostics.EventLog.dll', 'System.Diagnostics.EventLog.Messages.dll')
     }
+    'PoShLog.Sinks.Splunk.Hec' = @('PoShLog.Sinks.Splunk.Hec.dll', 'Serilog.Sinks.Splunk.dll')
     'PoShLog.Enrichers'  = @(
         'Serilog.Enrichers.Environment.dll'
         'Serilog.Enrichers.Process.dll'

@@ -11,6 +11,17 @@
 ### Bug fixes
 - None.
 
+## Unreleased
+
+### Features
+- Windows PowerShell 5.1 support on .NET Framework 4.7.2+.
+
+### Changes
+- None.
+
+### Bug fixes
+- None.
+
 ## 0.1.0-preview2 — 2026-11-03
 
 ### Features
