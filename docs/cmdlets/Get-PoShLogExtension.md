@@ -22,7 +22,7 @@ newest one `Get-Module -ListAvailable` finds, or empty).
 PoShLog is a prerelease it looks for prereleases too.
 
 Only first-party extensions are listed. Other authors' modules are on the [sinks page](../sinks/README.md).
-`PoShLog.Enrichers`, `PoShLog.Sinks.Seq` and `PoShLog.Sinks.Http` declare both editions; the other extensions declare Core and require PowerShell 7.6+.
+`PoShLog.Enrichers`, `PoShLog.Sinks.Seq`, `PoShLog.Sinks.EventLog` and `PoShLog.Sinks.Http` declare both editions; the other extensions declare Core and require PowerShell 7.6+.
 
 > Implemented as the compiled `GetPoShLogExtensionCommand` cmdlet class (`src/dotnet/Cmdlets/Extensions/GetPoShLogExtensionCommand.cs`).
 

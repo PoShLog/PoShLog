@@ -16,8 +16,14 @@ if ($dualTarget.ContainsKey($Module)) {
         if ($LASTEXITCODE) { throw "Publishing $Module $target failed ($LASTEXITCODE)." }
         $targetLib = Join-Path $directory "lib/$target"
         New-Item -ItemType Directory -Force $targetLib | Out-Null
-        foreach ($file in $dualTarget[$Module]) {
-            $binary = Join-Path $targetStage $file
+        $files = $dualTarget[$Module]
+        if ($files -is [Collections.IDictionary]) { $files = $files[$target] }
+        foreach ($file in $files) {
+            # Prefer the Windows implementation to the portable platform-not-supported facade next to it, even when
+            # the package is built on Linux.
+            $binary = Get-ChildItem "$targetStage/runtimes/win/lib/*/$file" -File -ErrorAction SilentlyContinue |
+                Select-Object -First 1 -ExpandProperty FullName
+            if (!$binary) { $binary = Join-Path $targetStage $file }
             $shippingBinary = Join-Path $targetLib $file
             # Windows locks assemblies loaded by an earlier test in this process. Leave identical builds intact.
             if (!(Test-Path $shippingBinary) -or (Get-FileHash $binary).Hash -ne (Get-FileHash $shippingBinary).Hash) {
@@ -39,13 +45,7 @@ $shared = @('Serilog.dll', 'Serilog.Sinks.File.dll', 'Serilog.Sinks.Console.dll'
 Get-ChildItem $staging -File -Filter '*.dll' |
     Where-Object { $_.Name -notin $shared -and ($_.Name -ne 'Dependencies.dll') } |
     Copy-Item -Destination $lib
-# EventLog is Windows-only. Ship its implementation, rather than the portable
-# platform-not-supported facade, even when the package is built on Linux.
-if ($Module -eq 'PoShLog.Sinks.EventLog') {
-    # Publish keeps only the package's runtime folder that matches the target framework, whatever its name.
-    Get-ChildItem "$staging/runtimes/win/lib/*/*.dll" -File |
-        Copy-Item -Destination $lib -Force
-}
+
 if ($Module -eq 'PoShLog.Sinks.MSSqlServer') {
     # Preserve deps.json and all RID assets: SqlClient's root DLL is a portable facade.
     $private = Join-Path $lib 'private'

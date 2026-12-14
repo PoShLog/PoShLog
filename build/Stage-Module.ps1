@@ -39,7 +39,9 @@ if ($Module -eq 'PoShLog') {
         # Copy the shipping allowlist, even when an earlier build left other DLLs in lib/.
         foreach ($target in 'net472', 'net10.0') {
             $folder = New-Item "$destination/lib/$target" -ItemType Directory -Force
-            foreach ($file in $dualTarget[$Module]) { Copy-Item "$source/lib/$target/$file" $folder.FullName }
+            $files = $dualTarget[$Module]
+            if ($files -is [Collections.IDictionary]) { $files = $files[$target] }
+            foreach ($file in $files) { Copy-Item "$source/lib/$target/$file" $folder.FullName }
         }
     } else {
         Copy-Item "$source/lib" $destination -Recurse

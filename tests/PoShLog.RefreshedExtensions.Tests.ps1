@@ -10,7 +10,7 @@ Describe 'Refreshed extension loader: <Module>' -ForEach @(
     BeforeAll {
         $root = (Resolve-Path "$PSScriptRoot/..").Path
         $directory = Join-Path $root "extensions/$Module"
-        $assemblyDirectory = if ($Module -in 'PoShLog.Sinks.Http', 'PoShLog.Enrichers', 'PoShLog.Sinks.Seq') { "$directory/lib/net10.0" } else { "$directory/lib" }
+        $assemblyDirectory = if ($Module -in 'PoShLog.Sinks.Http', 'PoShLog.Enrichers', 'PoShLog.Sinks.Seq', 'PoShLog.Sinks.EventLog') { "$directory/lib/net10.0" } else { "$directory/lib" }
         if (!(Test-Path (Join-Path $assemblyDirectory "$Assembly.dll"))) {
             & (Join-Path $root 'build/Build-Extension.ps1') -Module $Module | Out-Null
         }

@@ -15,7 +15,7 @@ RootModule = 'PoShLog.Sinks.EventLog.psm1'
 ModuleVersion = '2.0.0'
 
 # Supported PSEditions
-CompatiblePSEditions = 'Core'
+CompatiblePSEditions = 'Desktop', 'Core'
 
 # ID used to uniquely identify this module
 GUID = '31885798-8a60-4003-85d7-42a53f55ba1f'
@@ -36,7 +36,7 @@ Writes log events to the Windows Event Log.
 For documentation check PoShLog docs - https://github.com/PoShLog/PoShLog/tree/v3.0.0-preview3/docs'
 
 # Minimum version of the Windows PowerShell engine required by this module
-PowerShellVersion = '7.6'
+PowerShellVersion = '5.1'
 
 # Name of the Windows PowerShell host required by this module
 # PowerShellHostName = ''
@@ -98,7 +98,7 @@ PrivateData = @{
     PSData = @{
 
         # Tags applied to this module. These help with module discovery in online galleries.
-        Tags = 'eventlog','Log','Logging','Serilog','File','filelog','logfile','error-log','console','event','serilog-sink','serilog-for-powershell','wrapper','sinks','PSEdition_Core','Windows'
+        Tags = 'eventlog','Log','Logging','Serilog','File','filelog','logfile','error-log','console','event','serilog-sink','serilog-for-powershell','wrapper','sinks','PSEdition_Core','PSEdition_Desktop','Windows'
 
         # A URL to the license for this module.
         LicenseUri = 'https://github.com/PoShLog/PoShLog.Sinks.EventLog/blob/master/LICENSE'
